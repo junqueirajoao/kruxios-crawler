@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoomie Crawler — Kruxios</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div>
+        <h1 id="app-title">Zoomie Crawler</h1>
+        <p id="app-subtitle" class="subtitle">Auditoria de assets, vídeos do YouTube e palavras-chave em lote</p>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Idioma">
+        <button type="button" class="lang-btn active" data-lang="pt">PT</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <form id="scan-form" class="form-grid">
+        <div class="field">
+          <label id="label-mode" for="mode">Tipo de busca</label>
+          <select id="mode" name="mode">
+            <option value="Asset">1 - Asset (arquivo)</option>
+            <option value="YouTube">2 - Vídeo do YouTube</option>
+            <option value="Keyword">3 - Palavra-chave</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label id="label-query" for="query">Nome do arquivo (ex.: itau.png)</label>
+          <input id="query" name="query" type="text" required placeholder="itau.png" />
+        </div>
+
+        <div id="chrome-wrapper" class="field checkbox-field hidden">
+          <label class="checkbox-label" for="include-chrome">
+            <input id="include-chrome" type="checkbox" checked />
+            <span id="label-chrome">Buscar em menus, cabeçalhos, rodapés</span>
+          </label>
+        </div>
+
+        <div class="field full">
+          <label id="label-urls" for="urls">URLs (uma por linha ou separadas por espaço)</label>
+          <textarea
+            id="urls"
+            name="urls"
+            rows="6"
+            required
+            placeholder="https://www.itau.com.br/&#10;https://www.itau.com.br/cartoes/"
+          ></textarea>
+        </div>
+
+        <div class="actions full">
+          <button id="submit-btn" type="submit" class="btn-primary">Iniciar busca</button>
+          <span id="status-text" class="status-text" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <section id="results-section" class="card hidden">
+      <div class="results-header">
+        <h2 id="results-title">Resultados</h2>
+        <div class="export-actions">
+          <button id="export-txt-btn" type="button" class="btn-secondary">Gerar .txt</button>
+          <button id="export-json-btn" type="button" class="btn-secondary">Gerar .json</button>
+        </div>
+      </div>
+
+      <div id="summary-grid" class="summary-grid"></div>
+      <pre id="output-lines" class="output-box"></pre>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
